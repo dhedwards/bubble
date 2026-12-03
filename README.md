@@ -9,8 +9,8 @@ TypeScript with no game engine. See [docs/PRD.md](docs/PRD.md) for the full desi
 | Phase | Scope | State |
 | --- | --- | --- |
 | 1. Engine core | Seeded board, flood fill, gravity, column collapse, scoring, levels, replay | Done |
-| 2. Playable MVP | Canvas renderer, tweens, tap input, HUD | Next |
-| 3. Parity and polish | Scores view, sound, settings, PWA, accessibility | Planned |
+| 2. Playable MVP | Canvas renderer, tweens, tap and keyboard input, HUD, levels, game over | Done |
+| 3. Parity and polish | Scores view, sound, settings, PWA, accessibility | Next |
 | 4. Leaderboard | API, D1, verification by replay, daily board | Optional |
 
 ## Commands
@@ -22,6 +22,24 @@ npm run typecheck
 npm run dev       # local dev server
 npm run build     # production build into dist/
 ```
+
+## How it fits together
+
+```
+src/engine/   pure rules (no DOM): tap in → new state + events out
+src/render/   canvas renderer; anim.ts turns events into keyframed sprites
+src/ui/       App (input, game flow) and Hud (counters, overlays)
+src/main.ts   entry point; ?seed=123 in the URL plays a fixed board
+```
+
+**Controls:** tap or click a group to pop it. With a mouse, hovering previews the
+group and its points. On touch, press and hold to preview, then lift to pop, or slide
+off to cancel. With the keyboard, focus the board, move with the arrow keys and pop
+with Enter or Space.
+
+Animations run pop → fall → slide (about 0.5 s). A new tap mid-animation snaps the
+board to its final layout first, so input is never blocked. With
+`prefers-reduced-motion`, everything moves instantly.
 
 ## Engine (`src/engine`)
 
