@@ -1,0 +1,32 @@
+{
+  "name": "bubble",
+  "version": "0.1.0",
+  "description": "Tap-to-pop bubble puzzle (SameGame family) as an offline web app",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dhedwards/bubble.git"
+  },
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/dhedwards/bubble/issues"
+  },
+  "homepage": "https://github.com/dhedwards/bubble#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

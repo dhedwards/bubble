@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1024" />
+    <meta name="description" content="Pop groups of three or more same-coloured bubbles. Bigger groups score more." />
+    <title>Bubble</title>
+  </head>
+  <body>
+    <main id="app">
+      <header class="top">
+        <h1>Bub<span>ble</span></h1>
+        <button id="new-game" type="button">New game</button>
+      </header>
+
+      <section class="stats" aria-live="polite">
+        <div class="stat"><small>Score</small><b id="score">0</b></div>
+        <div class="stat"><small>Level</small><b id="level">1</b></div>
+        <div class="stat"><small>Combo</small><b id="combo">×1</b></div>
+      </section>
+
+      <div class="target" title="Points this level / target to advance">
+        <span>Target</span>
+        <div class="bar"><div id="progress"></div></div>
+        <span id="progress-text">0 / 1,000</span>
+      </div>
+
+      <div id="worth" aria-live="polite"></div>
+
+      <div class="board-wrap">
+        <canvas id="board" tabindex="0" aria-label="Bubble board. Use the arrow keys to move and Enter to pop."></canvas>
+        <div id="overlay" hidden>
+          <div class="card" role="dialog" aria-labelledby="overlay-title">
+            <h2 id="overlay-title"></h2>
+            <div id="overlay-body"></div>
+            <button id="overlay-button" class="primary" type="button"></button>
+          </div>
+        </div>
+      </div>
+
+      <footer><span id="seed"></span><span>Tap a group of 3+ to pop it</span></footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
